@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='utf-8'/>
+<meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+<title><data:view.title.escaped/></title>
+<b:if cond='data:view.description'>
+<meta expr:content='data:view.description' name='description'/>
+</b:if>
+<link expr:href='data:view.url.canonical' rel='canonical'/>
+<meta content='en_US' property='og:locale'/>
+<meta content='website' property='og:type'/>
+<meta expr:content='data:view.title.escaped' property='og:title'/>
+<b:if cond='data:view.description'>
+<meta expr:content='data:view.description' property='og:description'/>
+</b:if>
+<meta expr:content='data:view.url.canonical' property='og:url'/>
+<meta content='Festive Home' property='og:site_name'/>
+<link href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap' rel='stylesheet'/>
+<b:skin><![CDATA[
+/* =====================================================
+   FESTIVE HOME - Premium Blogger Theme v1.0
+   Palette: Forest #183D32 / Green #254E40 / Cream #F8F5EE
+            Gold #B08A45 / Dark #292B27 / Muted #777777
+   ===================================================== */
+:root{
+  --forest:#183D32; --green:#254E40; --cream:#F8F5EE;
+  --gold:#B08A45; --dark:#292B27; --muted:#777777; --white:#FFFFFF;
+}
+*,*:before,*:after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--dark);background:var(--cream);line-height:1.65;font-size:16px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--forest);text-decoration:none;transition:color .2s ease}
+a:hover{color:var(--gold)}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.25;color:var(--dark)}
+
+/* ---------- Announcement bar ---------- */
+.announcement{background:var(--forest);color:var(--cream);text-align:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:9px 16px}
+.announcement span{color:var(--gold)}
+
+/* ---------- Header / Nav ---------- */
+.site-header{background:var(--white);border-bottom:1px solid #e9e4d8;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo-main{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:700;color:var(--forest)}
+.logo-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:3px}
+.main-nav ul{display:flex;gap:26px;list-style:none;flex-wrap:wrap}
+.main-nav a{font-size:14px;font-weight:500;color:var(--dark);text-transform:uppercase;letter-spacing:1px;padding:6px 0;border-bottom:2px solid transparent}
+.main-nav a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--forest);margin:5px 0}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:72vh;display:flex;align-items:center;overflow:hidden;background:var(--forest)}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero-overlay{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 24px;width:100%}
+.hero-content{max-width:640px}
+.hero-kicker{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.hero h1{color:var(--white);font-size:clamp(34px,5vw,58px);margin-bottom:18px}
+.hero-sub{color:#EDE7DA;font-size:18px;max-width:520px;margin-bottom:30px}
+.btn-gold{display:inline-block;background:var(--gold);color:var(--white);padding:14px 34px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;border-radius:2px}
+.btn-gold:hover{background:var(--cream);color:var(--forest)}
+.btn-outline{display:inline-block;border:1.5px solid var(--forest);color:var(--forest);padding:11px 26px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;border-radius:2px}
+.btn-outline:hover{background:var(--forest);color:var(--white)}
+
+/* ---------- Sections ---------- */
+.section{max-width:1200px;margin:0 auto;padding:64px 24px}
+.section-alt{background:var(--white)}
+.section-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.section-kicker{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.section-sub{color:var(--muted);font-size:16px}
+
+/* ---------- Category cards ---------- */
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.category-card{position:relative;border-radius:6px;overflow:hidden;background:var(--forest);aspect-ratio:3/4;display:block}
+.category-card img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .5s ease,opacity .3s ease}
+.category-card:hover img{transform:scale(1.06);opacity:.6}
+.category-card-content{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(24,61,50,.92))}
+.category-card-content h3{color:var(--white);font-size:21px;margin-bottom:6px}
+.category-card-content p{color:#DCD5C4;font-size:13px;margin-bottom:12px}
+.category-card-link{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+
+/* ---------- Editorial cards (featured) ---------- */
+.editorial-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.editorial-card{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(41,43,39,.06);display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.editorial-card:hover{transform:translateY(-5px);box-shadow:0 10px 26px rgba(41,43,39,.12)}
+.editorial-card-image{aspect-ratio:4/3;overflow:hidden;background:var(--green)}
+.editorial-card-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.editorial-card:hover .editorial-card-image img{transform:scale(1.05)}
+.editorial-card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.editorial-label{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.editorial-card-body h3{font-size:19px;margin-bottom:8px}
+.editorial-card-body p{color:var(--muted);font-size:14px;flex:1;margin-bottom:14px}
+.editorial-link{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--forest)}
+
+/* ---------- Product cards ---------- */
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-card{background:var(--white);border:1px solid #EAE4D6;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.product-image{aspect-ratio:1/1;overflow:hidden;background:var(--cream)}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.product-badge{display:inline-block;align-self:flex-start;background:var(--cream);color:var(--forest);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.product-body h3{font-size:18px;margin-bottom:8px}
+.product-body>p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.product-features{list-style:none;margin-bottom:14px}
+.product-features li{font-size:13px;color:var(--dark);padding:4px 0 4px 18px;position:relative}
+.product-features li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;background:var(--gold);border-radius:50%}
+.product-body .btn-outline{margin-top:auto;text-align:center}
+.product-note{max-width:1200px;margin:18px auto 0;padding:0 24px;color:var(--muted);font-size:12px}
+
+/* ---------- Band strips (sections 7-11) ---------- */
+.band{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.band-intro{color:var(--muted);max-width:560px;margin:-24px auto 36px;text-align:center;font-size:15px}
+
+/* ---------- Blog posts (widget) ---------- */
+.blog-section-title{text-align:center;padding-top:64px}
+.post-grid{max-width:1200px;margin:0 auto;padding:36px 24px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.post-card{background:var(--white);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px rgba(41,43,39,.06);display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(41,43,39,.12)}
+.post-card-image{aspect-ratio:16/10;overflow:hidden;background:var(--green)}
+.post-card-image img{width:100%;height:100%;object-fit:cover}
+.post-card-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.post-card-label{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.post-card-title{font-size:20px;margin-bottom:10px}
+.post-card-title a{color:var(--dark)}
+.post-card-title a:hover{color:var(--gold)}
+.post-card-excerpt{color:var(--muted);font-size:14px;flex:1;margin-bottom:14px}
+.read-more{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--forest)}
+
+/* ---------- Single post / page ---------- */
+.post-full{max-width:820px;margin:0 auto;padding:56px 24px}
+.post-label{display:inline-block;background:var(--cream);color:var(--forest);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:20px;margin:0 6px 6px 0}
+.post-full-title{font-size:clamp(30px,4.4vw,46px);margin:14px 0}
+.post-full-meta{color:var(--muted);font-size:14px;margin-bottom:28px}
+.post-full-image{border-radius:6px;overflow:hidden;margin-bottom:34px}
+.post-full-body{font-size:17px}
+.post-full-body h2{font-size:28px;margin:36px 0 14px}
+.post-full-body h3{font-size:22px;margin:28px 0 12px}
+.post-full-body p{margin-bottom:18px}
+.post-full-body img{border-radius:6px;margin:22px auto}
+.post-full-body ul,.post-full-body ol{margin:0 0 18px 24px}
+.post-full-body blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 20px;margin:24px 0;color:var(--green);font-style:italic}
+.post-full-body a{color:var(--gold);text-decoration:underline}
+
+/* ---------- Pagination ---------- */
+.pagination{max-width:1200px;margin:0 auto;padding:10px 24px 64px;display:flex;justify-content:center;gap:14px}
+.page-btn{border:1.5px solid var(--forest);padding:10px 26px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;border-radius:2px}
+.page-btn:hover{background:var(--forest);color:var(--white)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--forest);color:#CFC8B8;margin-top:40px}
+.footer-grid{max-width:1200px;margin:0 auto;padding:56px 24px 36px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer-brand .logo-main{color:var(--white);font-size:26px}
+.footer-brand .logo-tag{color:var(--gold)}
+.footer-brand p{font-size:14px;margin-top:14px;max-width:340px}
+.site-footer h4{color:var(--white);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.site-footer ul{list-style:none}
+.site-footer li{margin-bottom:9px}
+.site-footer a{color:#CFC8B8;font-size:14px}
+.site-footer a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(248,245,238,.15);padding:20px 24px;text-align:center;font-size:12px;color:#9DB4A9}
+.footer-bottom a{color:var(--gold)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .category-grid,.editorial-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+  .band{grid-template-columns:repeat(2,1fr)}
+  .post-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .header-inner{padding:14px 18px}
+  .nav-toggle{display:block}
+  .main-nav{display:none;width:100%}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:0;padding:8px 0}
+  .main-nav li{border-top:1px solid #EFEBE0}
+  .main-nav a{display:block;padding:13px 2px}
+  .category-grid,.editorial-grid,.product-grid,.band,.post-grid,.footer-grid{grid-template-columns:1fr}
+  .hero{min-height:60vh}
+  .section{padding:44px 18px}
+}
+]]></b:skin>
+</head>
+
+<body class='festive-home'>
+
+<!-- ================= ANNOUNCEMENT BAR ================= -->
+<div class='announcement'>Make Every Season Feel Special <span>&#10022;</span> Thoughtful Christmas Decorating Ideas &amp; Guides</div>
+
+<!-- ================= HEADER ================= -->
+<header class='site-header' id='site-header'>
+  <div class='header-inner'>
+    <a class='logo' expr:href='data:view.url.homepage'>
+      <span class='logo-main'>Festive Home</span>
+      <span class='logo-tag'>Make Every Season Feel Special.</span>
+    </a>
+    <button aria-label='Toggle menu' class='nav-toggle' id='nav-toggle' type='button'>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class='main-nav' id='main-nav'>
+      <ul>
+        <li><a expr:href='data:view.url.homepage'>Home</a></li>
+        <li><a href='/search/label/Christmas%20Decor'>Christmas Decor</a></li>
+        <li><a href='/search/label/Indoor%20Decor'>Indoor Decor</a></li>
+        <li><a href='/search/label/Lighting'>Christmas Lighting</a></li>
+        <li><a href='/search/label/Outdoor%20Decor'>Outdoor Decor</a></li>
+        <li><a href='/search/label/Table%20Decor'>Table Decor</a></li>
+        <li><a href='/search/label/Buying%20Guides'>Buying Guides</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HOMEPAGE-ONLY SECTIONS ================= -->
+<b:if cond='data:view.isHomepage'>
+
+<!-- SECTION 3: HERO -->
+<section class='hero'>
+  <img alt='Elegant Christmas living room styled with warm lighting, garlands and festive decorations' class='hero-image'
+       onerror='this.onerror=null;this.src="https://placehold.co/1600x900/183D32/B08A45?text=Festive+Home";'
+       src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&amp;fit=crop&amp;w=1800&amp;q=80'/>
+  <div class='hero-overlay'>
+    <div class='hero-content'>
+      <p class='hero-kicker'>Christmas Home Inspiration</p>
+      <h1>Make Your Home Feel Magical This Christmas</h1>
+      <p class='hero-sub'>Discover thoughtful decorating ideas, festive inspiration and carefully selected home decor recommendations.</p>
+      <a class='btn-gold' href='/search/label/Christmas%20Decor'>Explore Christmas Decor</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: SHOP BY CATEGORY -->
+<section class='section section-alt' id='shop-by-category'>
+  <div class='section-head'>
+    <p class='section-kicker'>Shop by Category</p>
+    <h2 class='section-title'>Find Your Festive Style</h2>
+    <p class='section-sub'>Four curated collections to help you decorate every corner of your home this season.</p>
+  </div>
+  <div class='category-grid'>
+    <a class='category-card' href='/search/label/Indoor%20Decor'>
+      <img alt='Cozy indoor Christmas decorations by the fireplace' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x800/254E40/F8F5EE?text=Indoor+Decor";' src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      <div class='category-card-content'>
+        <h3>Indoor Decor</h3>
+        <p>Trees, mantels, wreaths and cozy corners.</p>
+        <span class='category-card-link'>Explore Ideas &#8594;</span>
+      </div>
+    </a>
+    <a class='category-card' href='/search/label/Lighting'>
+      <img alt='Warm Christmas fairy lights glowing in a dark room' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x800/183D32/F8F5EE?text=Lighting";' src='https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      <div class='category-card-content'>
+        <h3>Christmas Lighting</h3>
+        <p>Fairy lights, candles and warm glow ideas.</p>
+        <span class='category-card-link'>Explore Ideas &#8594;</span>
+      </div>
+    </a>
+    <a class='category-card' href='/search/label/Table%20Decor'>
+      <img alt='Elegant Christmas table setting with gold accents' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x800/B08A45/F8F5EE?text=Table+Decor";' src='https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      <div class='category-card-content'>
+        <h3>Table Decor</h3>
+        <p>Centerpieces and settings for festive meals.</p>
+        <span class='category-card-link'>Explore Ideas &#8594;</span>
+      </div>
+    </a>
+    <a class='category-card' href='/search/label/Outdoor%20Decor'>
+      <img alt='House exterior decorated with outdoor Christmas lights' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x800/292B27/F8F5EE?text=Outdoor+Decor";' src='https://images.unsplash.com/photo-1482597869166-609e91445fc2?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      <div class='category-card-content'>
+        <h3>Outdoor Decor</h3>
+        <p>Porches, pathways and exterior lighting.</p>
+        <span class='category-card-link'>Explore Ideas &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 5: FEATURED INSPIRATION
+     EDITING GUIDE: After you publish each starter article, replace the href below
+     with that article's real URL (copy it from the browser address bar). -->
+<section class='section'>
+  <div class='section-head'>
+    <p class='section-kicker'>Featured Inspiration</p>
+    <h2 class='section-title'>Editor&#8217;s Picks for This Season</h2>
+    <p class='section-sub'>Hand-selected decorating guides to help you plan a beautiful, welcoming home.</p>
+  </div>
+  <div class='editorial-grid'>
+    <a class='editorial-card' href='https://festivehomeblog.blogspot.com/2026/12/christmas-living-room-decoration-ideas_0258739391.html'>
+      <div class='editorial-card-image'>
+        <img alt='Beautifully decorated Christmas living room with tree and gifts' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Living+Room+Ideas";' src='https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Indoor Decor</span>
+        <h3>Christmas Living Room Decoration Ideas</h3>
+        <p>Transform your main gathering space into a warm, festive retreat with layered textures and soft lighting.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Indoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Elegant decorated Christmas tree with ornaments' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Tree+Ideas";' src='https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Indoor Decor</span>
+        <h3>Elegant Christmas Tree Decoration Ideas</h3>
+        <p>From ribbon techniques to ornament placement — how to style a tree that looks professionally decorated.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Indoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Christmas mantel decorated with garland and stockings' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/B08A45/F8F5EE?text=Mantel+Ideas";' src='https://images.unsplash.com/photo-1511268011861-691ed210aae4?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Indoor Decor</span>
+        <h3>Christmas Mantel Decorating Ideas</h3>
+        <p>Garlands, candles and symmetry — a step-by-step approach to a mantel that anchors the whole room.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Indoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Cozy Christmas bedroom with soft blankets and lights' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/292B27/F8F5EE?text=Bedroom+Ideas";' src='https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Indoor Decor</span>
+        <h3>Cozy Christmas Bedroom Decoration Ideas</h3>
+        <p>Bring quiet festive charm to your bedroom with greenery, texture and warm, low lighting.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 6: TRENDING PRODUCTS
+     EDITING GUIDE: This is the central affiliate product area.
+     1. Replace each href="#" with your real affiliate link AFTER program approval.
+     2. Replace image src with the product image you are permitted to use.
+     3. Replace names/descriptions with accurate product information only.
+     Do NOT add prices, ratings or discounts unless they are real and current. -->
+<section class='section section-alt' id='trending-products'>
+  <div class='section-head'>
+    <p class='section-kicker'>Trending Products</p>
+    <h2 class='section-title'>Curated Product Recommendations</h2>
+    <p class='section-sub'>Thoughtfully selected decor pieces we would happily use in our own homes. Links will be added once affiliate partnerships are approved.</p>
+  </div>
+  <div class='product-grid'>
+
+    <div class='product-card'>
+      <div class='product-image'>
+        <img alt='Recommended Christmas product placeholder image - replace with product photo' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x600/254E40/F8F5EE?text=Product+Photo";' src='https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=600&amp;q=80'/>
+      </div>
+      <div class='product-body'>
+        <span class='product-badge'>Indoor Decor</span>
+        <h3>Product Name Placeholder</h3>
+        <p>Short, accurate description of the product goes here once selected.</p>
+        <ul class='product-features'>
+          <li>Key feature one</li>
+          <li>Key feature two</li>
+          <li>Key feature three</li>
+        </ul>
+        <!-- AFFILIATE LINK: replace # with your real affiliate URL -->
+        <a class='btn-outline affiliate-link' href='#' rel='nofollow sponsored noopener' target='_blank'>View Product</a>
+      </div>
+    </div>
+
+    <div class='product-card'>
+      <div class='product-image'>
+        <img alt='Recommended Christmas lighting product placeholder image - replace with product photo' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x600/183D32/F8F5EE?text=Product+Photo";' src='https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&amp;fit=crop&amp;w=600&amp;q=80'/>
+      </div>
+      <div class='product-body'>
+        <span class='product-badge'>Lighting</span>
+        <h3>Product Name Placeholder</h3>
+        <p>Short, accurate description of the product goes here once selected.</p>
+        <ul class='product-features'>
+          <li>Key feature one</li>
+          <li>Key feature two</li>
+          <li>Key feature three</li>
+        </ul>
+        <a class='btn-outline affiliate-link' href='#' rel='nofollow sponsored noopener' target='_blank'>View Product</a>
+      </div>
+    </div>
+
+    <div class='product-card'>
+      <div class='product-image'>
+        <img alt='Recommended table decor product placeholder image - replace with product photo' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x600/B08A45/F8F5EE?text=Product+Photo";' src='https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&amp;fit=crop&amp;w=600&amp;q=80'/>
+      </div>
+      <div class='product-body'>
+        <span class='product-badge'>Table Decor</span>
+        <h3>Product Name Placeholder</h3>
+        <p>Short, accurate description of the product goes here once selected.</p>
+        <ul class='product-features'>
+          <li>Key feature one</li>
+          <li>Key feature two</li>
+          <li>Key feature three</li>
+        </ul>
+        <a class='btn-outline affiliate-link' href='#' rel='nofollow sponsored noopener' target='_blank'>View Product</a>
+      </div>
+    </div>
+
+    <div class='product-card'>
+      <div class='product-image'>
+        <img alt='Recommended outdoor decoration product placeholder image - replace with product photo' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/600x600/292B27/F8F5EE?text=Product+Photo";' src='https://images.unsplash.com/photo-1482597869166-609e91445fc2?auto=format&amp;fit=crop&amp;w=600&amp;q=80'/>
+      </div>
+      <div class='product-body'>
+        <span class='product-badge'>Outdoor Decor</span>
+        <h3>Product Name Placeholder</h3>
+        <p>Short, accurate description of the product goes here once selected.</p>
+        <ul class='product-features'>
+          <li>Key feature one</li>
+          <li>Key feature two</li>
+          <li>Key feature three</li>
+        </ul>
+        <a class='btn-outline affiliate-link' href='#' rel='nofollow sponsored noopener' target='_blank'>View Product</a>
+      </div>
+    </div>
+
+  </div>
+  <p class='product-note'>Affiliate disclosure: links on this page may earn us a commission at no extra cost to you. Products are recommended for quality and usefulness, not payment.</p>
+</section>
+
+<!-- SECTION 7: INDOOR CHRISTMAS INSPIRATION -->
+<section class='section'>
+  <div class='section-head'>
+    <p class='section-kicker'>Indoor Christmas Inspiration</p>
+    <h2 class='section-title'>Warmth Inside Every Room</h2>
+  </div>
+  <p class='band-intro'>Layered textiles, natural greenery and candlelight — our favorite ways to make interiors feel festive and lived-in.</p>
+  <div class='band'>
+    <a class='editorial-card' href='/search/label/Indoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Indoor Christmas decorations collection' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Indoor+Ideas";' src='https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Indoor Decor</span>
+        <h3>All Indoor Decoration Ideas</h3>
+        <p>Browse every indoor styling guide, from the tree to the hallway table.</p>
+        <span class='editorial-link'>Browse Collection &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='https://festivehomeblog.blogspot.com/2026/12/christmas-living-room-decoration-ideas_0258739391.html'>
+      <div class='editorial-card-image'>
+        <img alt='Festive living room with Christmas tree' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Living+Room";' src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Featured Guide</span>
+        <h3>Christmas Living Room Decoration Ideas</h3>
+        <p>Our complete guide to a magazine-worthy festive living room.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Indoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Minimalist Christmas decor in neutral tones' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/B08A45/F8F5EE?text=Minimalist+Ideas";' src='https://images.unsplash.com/photo-1511268011861-691ed210aae4?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Style Guide</span>
+        <h3>Minimalist Christmas Home Decor Ideas</h3>
+        <p>Festive style with restraint — a calm, clutter-free approach to the season.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 8: CHRISTMAS LIGHTING IDEAS -->
+<section class='section section-alt'>
+  <div class='section-head'>
+    <p class='section-kicker'>Christmas Lighting Ideas</p>
+    <h2 class='section-title'>Layer Your Light for Warmth</h2>
+  </div>
+  <p class='band-intro'>The right lighting does more than any ornament. Mix fairy lights, candles and lamps for depth and glow.</p>
+  <div class='band'>
+    <a class='editorial-card' href='/search/label/Lighting'>
+      <div class='editorial-card-image'>
+        <img alt='Warm fairy lights strung indoors' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Lighting+Ideas";' src='https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Lighting</span>
+        <h3>All Christmas Lighting Guides</h3>
+        <p>Every lighting idea and setup guide in one collection.</p>
+        <span class='editorial-link'>Browse Collection &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Lighting'>
+      <div class='editorial-card-image'>
+        <img alt='String lights glowing warmly in the evening' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Warm+Glow";' src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Featured Guide</span>
+        <h3>Best Christmas Lighting Ideas for a Warm Home</h3>
+        <p>How to layer indoor and outdoor light for a welcoming glow.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Lighting'>
+      <div class='editorial-card-image'>
+        <img alt='Outdoor Christmas lights on a house' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/292B27/F8F5EE?text=Outdoor+Lights";' src='https://images.unsplash.com/photo-1482597869166-609e91445fc2?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Outdoor</span>
+        <h3>Outdoor Christmas Decoration Ideas</h3>
+        <p>Curb appeal that shines — porches, pathways and rooflines.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 9: CHRISTMAS TABLE DECOR -->
+<section class='section'>
+  <div class='section-head'>
+    <p class='section-kicker'>Christmas Table Decor</p>
+    <h2 class='section-title'>A Table Worth Gathering Around</h2>
+  </div>
+  <p class='band-intro'>Centerpieces, place settings and the small details that make a festive meal feel special.</p>
+  <div class='band'>
+    <a class='editorial-card' href='/search/label/Table%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Elegant festive table setting' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/B08A45/F8F5EE?text=Table+Ideas";' src='https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Table Decor</span>
+        <h3>All Table Styling Ideas</h3>
+        <p>Complete collection of tablescape inspiration and guides.</p>
+        <span class='editorial-link'>Browse Collection &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Table%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Christmas table centerpiece with candles and greenery' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Table+Guide";' src='https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Featured Guide</span>
+        <h3>Christmas Table Decoration Ideas</h3>
+        <p>Step-by-step centerpiece and place setting inspiration.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Buying%20Guides'>
+      <div class='editorial-card-image'>
+        <img alt='Decor products arranged for comparison' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Buying+Guide";' src='https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Buying Guides</span>
+        <h3>Christmas Home Decoration Buying Guide</h3>
+        <p>How to choose pieces that last beyond a single season.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 10: OUTDOOR CHRISTMAS DECORATIONS -->
+<section class='section section-alt'>
+  <div class='section-head'>
+    <p class='section-kicker'>Outdoor Christmas Decorations</p>
+    <h2 class='section-title'>Curb Appeal That Shines</h2>
+  </div>
+  <p class='band-intro'>Make the outside of your home as welcoming as the inside, with lights, greenery and entry styling.</p>
+  <div class='band'>
+    <a class='editorial-card' href='/search/label/Outdoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Home exterior with Christmas lights at dusk' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/292B27/F8F5EE?text=Outdoor+Ideas";' src='https://images.unsplash.com/photo-1482597869166-609e91445fc2?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Outdoor Decor</span>
+        <h3>All Outdoor Decorating Ideas</h3>
+        <p>Porches, pathways, windows and roofline inspiration.</p>
+        <span class='editorial-link'>Browse Collection &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Outdoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Front porch with festive wreath and lanterns' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Porch+Ideas";' src='https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Porch &amp; Entry</span>
+        <h3>Porch and Entryway Styling</h3>
+        <p>First impressions — wreaths, lanterns and layered greenery.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Outdoor%20Decor'>
+      <div class='editorial-card-image'>
+        <img alt='Garden path illuminated with Christmas lights' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Pathway+Lights";' src='https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Lighting</span>
+        <h3>Pathway and Garden Lighting</h3>
+        <p>Safe, beautiful illumination for walkways and gardens.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 11: BUYING GUIDES -->
+<section class='section'>
+  <div class='section-head'>
+    <p class='section-kicker'>Buying Guides</p>
+    <h2 class='section-title'>Shop Smarter This Season</h2>
+    <p class='section-sub'>Honest, practical guides that help you choose decor worth keeping — with no hype and no invented specs.</p>
+  </div>
+  <div class='band'>
+    <a class='editorial-card' href='/search/label/Buying%20Guides'>
+      <div class='editorial-card-image'>
+        <img alt='Buying guide - Christmas decorations comparison' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/183D32/F8F5EE?text=Buying+Guides";' src='https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Buying Guides</span>
+        <h3>All Buying Guides</h3>
+        <p>Every comparison and buying guide we publish, in one place.</p>
+        <span class='editorial-link'>Browse Guides &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Buying%20Guides'>
+      <div class='editorial-card-image'>
+        <img alt='Choosing quality Christmas decorations' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/B08A45/F8F5EE?text=How+to+Choose";' src='https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Essential Reading</span>
+        <h3>Christmas Home Decoration Buying Guide</h3>
+        <p>Materials, build quality and budget — what actually matters.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+    <a class='editorial-card' href='/search/label/Buying%20Guides'>
+      <div class='editorial-card-image'>
+        <img alt='Decorating a small living room for Christmas' loading='lazy' onerror='this.onerror=null;this.src="https://placehold.co/800x600/254E40/F8F5EE?text=Small+Spaces";' src='https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&amp;fit=crop&amp;w=800&amp;q=80'/>
+      </div>
+      <div class='editorial-card-body'>
+        <span class='editorial-label'>Small Spaces</span>
+        <h3>Small Living Room Christmas Decorating Ideas</h3>
+        <p>Maximum festive impact in compact spaces.</p>
+        <span class='editorial-link'>Read the Guide &#8594;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+</b:if>
+<!-- ================= END HOMEPAGE-ONLY SECTIONS ================= -->
+
+<!-- SECTION 12: LATEST ARTICLES - automatic via standard Blogger Blog widget -->
+<b:if cond='data:view.isHomepage'>
+  <div class='section-head blog-section-title'>
+    <p class='section-kicker'>Latest Articles</p>
+    <h2 class='section-title'>Fresh From the Journal</h2>
+    <p class='section-sub'>Newest guides and inspiration, updated automatically every time you publish.</p>
+  </div>
+</b:if>
+
+<b:section class='main-posts' id='main' maxwidgets='1' name='Main Posts' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+<b:includable id='main' var='this'>
+
+  <!-- SINGLE POST OR STATIC PAGE -->
+  <b:if cond='data:view.isSingleItem'>
+    <b:loop values='data:posts' var='post'>
+      <article class='post-full'>
+        <div class='post-labels'>
+          <b:loop values='data:post.labels' var='label'>
+            <a class='post-label' expr:href='data:label.url'><data:label.name/></a>
+          </b:loop>
+        </div>
+        <h1 class='post-full-title'><data:post.title/></h1>
+        <div class='post-full-meta'>By <b><data:post.author.name/></b> &#183; <time><data:post.date/></time></div>
+        <b:if cond='data:post.featuredImage'>
+          <div class='post-full-image'>
+            <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+          </div>
+        </b:if>
+        <div class='post-full-body'>
+          <data:post.body/>
+        </div>
+      </article>
+    </b:loop>
+
+  <!-- LISTING: homepage, label pages, search, archive -->
+  <b:else/>
+    <b:if cond='data:view.isSearch'>
+      <div class='section-head blog-section-title'>
+        <h2 class='section-title'>Search Results</h2>
+      </div>
+    </b:if>
+    <div class='post-grid'>
+      <b:loop values='data:posts' var='post'>
+        <article class='post-card'>
+          <a class='post-card-image' expr:href='data:post.url'>
+            <b:if cond='data:post.featuredImage'>
+              <img expr:alt='data:post.title' expr:src='data:post.featuredImage' loading='lazy'/>
+            </b:if>
+          </a>
+          <div class='post-card-body'>
+            <span class='post-card-label'>
+              <b:loop values='data:post.labels' var='label'><data:label.name/> </b:loop>
+            </span>
+            <h2 class='post-card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+            <p class='post-card-excerpt'><data:post.snippets.short/></p>
+            <a class='read-more' expr:href='data:post.url'>Read More &#8594;</a>
+          </div>
+        </article>
+      </b:loop>
+    </div>
+    <nav class='pagination'>
+      <b:if cond='data:view.newerPageUrl'>
+        <a class='page-btn' expr:href='data:view.newerPageUrl'>&#8592; Newer Posts</a>
+      </b:if>
+      <b:if cond='data:view.olderPageUrl'>
+        <a class='page-btn' expr:href='data:view.olderPageUrl'>Older Posts &#8594;</a>
+      </b:if>
+    </nav>
+  </b:if>
+
+</b:includable>
+</b:widget>
+</b:section>
+
+<!-- ================= SECTION 13: FOOTER ================= -->
+<footer class='site-footer'>
+  <div class='footer-grid'>
+    <div class='footer-brand'>
+      <span class='logo-main'>Festive Home</span>
+      <span class='logo-tag'>Make Every Season Feel Special.</span>
+      <p>An independent editorial site sharing Christmas and seasonal home decorating inspiration, practical guides and thoughtfully curated product recommendations for homes across the US, UK, Canada and Australia.</p>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a href='/search/label/Indoor%20Decor'>Indoor Decor</a></li>
+        <li><a href='/search/label/Lighting'>Christmas Lighting</a></li>
+        <li><a href='/search/label/Table%20Decor'>Table Decor</a></li>
+        <li><a href='/search/label/Outdoor%20Decor'>Outdoor Decor</a></li>
+        <li><a href='/search/label/Christmas%20Decor'>Christmas Decor</a></li>
+        <li><a href='/search/label/Buying%20Guides'>Buying Guides</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About Festive Home</h4>
+      <ul>
+        <li><a href='/p/about-us.html'>About Us</a></li>
+        <li><a href='/p/contact-us.html'>Contact Us</a></li>
+        <li><a href='/p/deals.html'>Deals</a></li>
+        <li><a href='/p/affiliate-disclosure.html'>Affiliate Disclosure</a></li>
+        <li><a href='/p/privacy-policy.html'>Privacy Policy</a></li>
+        <li><a href='/p/terms-and-conditions.html'>Terms and Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class='footer-bottom'>
+    &#169; <span id='footer-year'></span> Festive Home &#183; Make Every Season Feel Special. &#183; Some links on this site are affiliate links. <a href='/p/affiliate-disclosure.html'>Learn more</a>.
+  </div>
+</footer>
+
+<script>
+//<![CDATA[
+(function(){
+  var t=document.getElementById('nav-toggle'),n=document.getElementById('main-nav');
+  if(t&&n){t.addEventListener('click',function(){n.classList.toggle('open');});}
+  var y=document.getElementById('footer-year');if(y){y.textContent=new Date().getFullYear();}
+})();
+//]]>
+</script>
+
+</body>
+</html>
